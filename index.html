@@ -3,224 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loading…</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Pinyon+Script&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<title>MAISON NOIR — Luxury Dress Atelier</title>
+
+<!-- Fonts via fontsource -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.14/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pinyon-script@5.0.12/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.0.15/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.19/index.css">
 
 <style>
   /* =========================================================
-     SETTINGS – change the loading time here (5s = 5 seconds)
+     LOADER SETTINGS
      ========================================================= */
   :root{ --time:5s; }
 
   /* =========================================================
-     BACKGROUND – write class="white" or class="black" on the <body> tag below
+     MAIN SITE VARIABLES
      ========================================================= */
-  body.white{
-    --bg:radial-gradient(ellipse at 50% 35%,#FFFFFF 0%,#FAFAFA 55%,#EFEFEF 100%);
-    --halo:rgba(255,255,255,.95);
-    --ink:#1F1F1F; --muted:#8A8A8A; --track:#E4E4E4; --accent:#B9965F;
-    --glow:none;
-  }
-  body.black{
-    --bg:radial-gradient(ellipse at 50% 38%,#2A2A2A 0%,#121212 45%,#050505 100%);
-    --halo:rgba(255,255,255,.10);
-    --ink:#F5F5F5; --muted:#A8A8A8; --track:#2E2E2E; --accent:#D4B07A;
-    /* soft white edge light so the black dress stands out */
-    --glow:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 22px rgba(255,255,255,.16));
-  }
-
-  /* animatable numbers for the loader (pure CSS, no JavaScript) */
-  @property --p { syntax:'<number>';  inherits:true; initial-value:0; }
-  @property --n { syntax:'<integer>'; inherits:true; initial-value:1; }
-
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    min-height:100vh;overflow:hidden;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    background:var(--bg);
-    font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);
-  }
-
-  /* soft glowing circle behind the girl */
-  .halo{position:absolute;left:50%;top:46%;width:min(70vh,90vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-        background:radial-gradient(circle,var(--halo) 0%,transparent 65%);pointer-events:none}
-
-  /* ---------------- the girl ---------------- */
-  .stage{
-    position:relative;height:min(74vh,640px);aspect-ratio:300 / 700;
-    animation:fill var(--time) cubic-bezier(.45,.05,.4,1) forwards;
-  }
-  .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-
-  /* faint sketch that shows before she is "painted" */
-  .sketch{opacity:.13;filter:grayscale(1)}
-  body.black .sketch{opacity:.22;filter:grayscale(1) invert(1)}
-
-  /* full-color girl appears from top to bottom */
-  .color{clip-path:inset(0 0 calc(100% - var(--p) * 1%) 0);filter:var(--glow)}
-
-  /* the glowing line that moves down while loading */
-  .scan{position:absolute;left:-12%;right:-12%;height:2px;top:calc(var(--p) * 1%);
-        background:linear-gradient(90deg,transparent,var(--accent) 20%,#FFFFFF 50%,var(--accent) 80%,transparent);
-        box-shadow:0 0 14px 3px var(--accent);animation:scanOut .6s ease var(--time) forwards}
-  @keyframes scanOut{to{opacity:0}}
-
-  /* after loading: the dress gently sways */
-  .skirt{transform-origin:150px 250px;animation:sway 5s ease-in-out calc(var(--time) + .2s) infinite}
-  .hair-back{transform-origin:150px 80px;animation:hair 5s ease-in-out calc(var(--time) + .2s) infinite}
-  @keyframes sway{0%,100%{transform:skewX(0deg)}50%{transform:skewX(-1.6deg)}}
-  @keyframes hair{0%,100%{transform:rotate(0deg)}50%{transform:rotate(.8deg)}}
-
-  /* sparkles */
-  .spark{position:absolute;color:var(--accent);font-size:16px;opacity:0;animation:twinkle 2.6s ease-in-out infinite;animation-delay:calc(var(--time) + var(--d,0s))}
-  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
-
-  /* ---------------- counter ---------------- */
-  .meter{position:relative;text-align:center;animation:count var(--time) cubic-bezier(.45,.05,.4,1) forwards;counter-reset:num var(--n)}
-  .pct{font-size:clamp(40px,7vh,60px);line-height:1;letter-spacing:2px;font-variant-numeric:tabular-nums}
-  .pct::before{content:counter(num)}
-  .pct small{font-size:.45em;margin-left:4px;color:var(--muted)}
-  .bar{width:min(240px,60vw);height:2px;margin:12px auto 0;background:var(--track);border-radius:2px;overflow:hidden}
-  .bar i{display:block;height:100%;width:calc(var(--p) * 1%);background:linear-gradient(90deg,var(--accent),var(--ink))}
-  .word{margin-top:12px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.6em;text-indent:.6em;color:var(--muted);text-transform:uppercase}
-
-  @keyframes fill{from{--p:0}to{--p:100}}
-  @keyframes count{from{--p:0;--n:1}to{--p:100;--n:100}}
-
-  /* ---------------- welcome message at 100% ---------------- */
-  .welcome{position:absolute;bottom:7vh;left:0;right:0;text-align:center;opacity:0;transform:translateY(12px);
-           animation:hello 1.2s ease calc(var(--time) + .3s) forwards}
-  .welcome b{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(40px,7vh,58px);color:var(--ink);line-height:1}
-  .meter{animation:count var(--time) cubic-bezier(.45,.05,.4,1) forwards,away .8s ease calc(var(--time) + .1s) forwards}
-  @keyframes away{to{opacity:0;transform:translateY(-8px)}}
-  @keyframes hello{to{opacity:1;transform:none}}
-
-  @media (prefers-reduced-motion:reduce){
-    .stage,.meter{animation-duration:.01s}
-    .skirt,.hair-back,.spark{animation:none}
-  }
-</style>
-</head>
-<!-- change "black" to "white" for a white background -->
-<body class="black">
-
-<div class="halo"></div>
-
-<div class="stage">
-
-  <!-- ================= the drawing (used twice: sketch + color) ================= -->
-  <svg class="sketch" viewBox="0 0 300 700" aria-hidden="true"><use href="#girl"/></svg>
-  <svg class="color"  viewBox="0 0 300 700" role="img" aria-label="Illustration of a girl in a long black dress"><use href="#girl"/></svg>
-  <div class="scan"></div>
-
-  <span class="spark" style="left:-8%;top:18%;--d:0s">✦</span>
-  <span class="spark" style="right:-10%;top:34%;--d:.8s">✧</span>
-  <span class="spark" style="left:-12%;top:62%;--d:1.5s">✧</span>
-  <span class="spark" style="right:-6%;top:78%;--d:.4s;font-size:12px">✦</span>
-
-  <!-- the girl, drawn once and reused above -->
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1A1A1A"/>
-        <stop offset=".6" stop-color="#0E0E0E"/>
-        <stop offset="1" stop-color="#050505"/>
-      </linearGradient>
-      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".12"/>
-        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#4A2C1D"/>
-        <stop offset="1" stop-color="#2A160D"/>
-      </linearGradient>
-
-      <g id="girl">
-        <!-- long hair behind -->
-        <path class="hair-back" fill="url(#hairG)" d="M150 50 C110 50 100 92 104 132 C108 182 96 240 102 300 C120 312 180 312 198 300 C204 240 192 182 196 132 C200 92 190 50 150 50 Z"/>
-
-        <!-- arms -->
-        <path fill="#E9C4A6" d="M122 160 C109 168 105 200 103 240 C101 272 99 302 103 332 L112 332 C112 302 116 272 118 242 C120 212 124 192 129 177 Z"/>
-        <path fill="#E9C4A6" d="M178 160 C191 168 195 200 197 240 C199 272 201 302 197 332 L188 332 C188 302 184 272 182 242 C180 212 176 192 171 177 Z"/>
-        <ellipse cx="107.5" cy="338" rx="6" ry="9" fill="#E9C4A6"/>
-        <ellipse cx="192.5" cy="338" rx="6" ry="9" fill="#E9C4A6"/>
-
-        <!-- neck and shoulders -->
-        <path fill="#E9C4A6" d="M140 120 L140 148 C128 150 122 155 119 163 L181 163 C178 155 172 150 160 148 L160 120 Z"/>
-        <path fill="#E9C4A6" d="M118 162 C126 156 174 156 182 162 L178 184 L122 184 Z"/>
-
-        <!-- dress: halter top -->
-        <path fill="url(#dress)" d="M141 142 L150 156 L159 142 L177 182 C171 204 166 226 168 252 L132 252 C134 226 129 204 123 182 Z"/>
-        <!-- waist -->
-        <path fill="#0A0A0A" d="M131 246 L169 246 L170 256 L130 256 Z"/>
-        <path stroke="#C9A27E" stroke-width="1.2" d="M131 251 L169 251"/>
-
-        <!-- flowing maxi skirt -->
-        <g class="skirt">
-          <path fill="url(#dress)" d="M130 254 C124 334 106 452 86 560 C78 602 70 640 62 670 C108 684 192 684 238 670 C230 640 222 602 214 560 C194 452 176 334 170 254 Z"/>
-          <path fill="url(#sheen)" d="M140 260 C134 360 128 480 120 676 L150 680 C150 480 150 360 150 260 Z"/>
-          <g fill="none" stroke="#2C2C2C" stroke-width="1.3" stroke-linecap="round">
-            <path d="M142 262 C136 380 118 520 98 668"/>
-            <path d="M150 262 C150 400 146 540 140 678"/>
-            <path d="M158 262 C166 380 182 520 202 668"/>
-            <path d="M166 266 C182 380 204 520 224 664"/>
-            <path d="M134 266 C122 380 100 520 78 664"/>
-          </g>
-          <!-- soft wavy hem -->
-          <path fill="none" stroke="#2C2C2C" stroke-width="1.4" d="M62 670 C80 676 92 668 110 676 C128 682 140 674 158 680 C176 684 190 674 208 678 C222 680 230 674 238 670"/>
-        </g>
-
-        <!-- face -->
-        <ellipse cx="150" cy="96" rx="28" ry="34" fill="#EFCBAE"/>
-        <path fill="none" stroke="#5A3A2C" stroke-width="1.6" stroke-linecap="round" d="M136 96 C139 99 143 99 146 96 M154 96 C157 99 161 99 164 96"/>
-        <path fill="none" stroke="#5A3A2C" stroke-width="1" stroke-linecap="round" d="M135 92 L133 90 M165 92 L167 90"/>
-        <path fill="none" stroke="#C99A80" stroke-width="1.2" stroke-linecap="round" d="M150 101 C149 106 148 108 151 109"/>
-        <path fill="#B5656B" d="M143 116 C146 113 154 113 157 116 C154 120 146 120 143 116 Z"/>
-        <ellipse cx="136" cy="108" rx="6" ry="3.5" fill="#E9A99A" opacity=".45"/>
-        <ellipse cx="164" cy="108" rx="6" ry="3.5" fill="#E9A99A" opacity=".45"/>
-
-        <!-- hair front (side part with soft waves) -->
-        <path fill="url(#hairG)" d="M121 104 C114 70 134 50 156 52 C180 54 190 76 184 106 C181 88 172 74 156 70 C146 82 132 90 121 104 Z"/>
-        <path fill="url(#hairG)" d="M121 100 C112 120 116 140 110 162 C118 150 124 132 124 112 Z"/>
-        <path fill="url(#hairG)" d="M182 100 C190 120 186 142 192 164 C182 150 178 130 178 110 Z"/>
-
-        <!-- earrings -->
-        <circle cx="122" cy="114" r="2.6" fill="#C9A27E"/>
-        <circle cx="178" cy="114" r="2.6" fill="#C9A27E"/>
-        <path stroke="#C9A27E" stroke-width="1" d="M122 117 L122 124 M178 117 L178 124"/>
-        <circle cx="122" cy="126" r="2" fill="#C9A27E"/>
-        <circle cx="178" cy="126" r="2" fill="#C9A27E"/>
-      </g>
-    </defs>
-  </svg>
-</div>
-
-<div class="meter" aria-live="polite">
-  <div class="pct"><small>%</small></div>
-  <div class="bar"><i></i></div>
-  <p class="word">Loading</p>
-</div>
-
-<div class="welcome">
-  <b>Welcome</b>
-</div>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>MAISON NOIR — Luxury Dress Atelier</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.14/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.19/index.css">
-<style>
   :root{
     --bg:#0a0a0a;
     --bg-2:#111111;
@@ -230,14 +30,89 @@
     --gold-2:#e6c98a;
     --line:rgba(244,239,230,0.12);
   }
+
+  /* =========================================================
+     LOADER THEME (black background)
+     ========================================================= */
+  .loader-wrap{
+    --lbg:radial-gradient(ellipse at 50% 38%,#2A2A2A 0%,#121212 45%,#050505 100%);
+    --halo:rgba(255,255,255,.10);
+    --link:#F5F5F5; --lmuted:#A8A8A8; --track:#2E2E2E; --accent:#D4B07A;
+    --glow:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 22px rgba(255,255,255,.16));
+  }
+
+  @property --p { syntax:'<number>';  inherits:true; initial-value:0; }
+  @property --n { syntax:'<integer>'; inherits:true; initial-value:1; }
+
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  body.loading{overflow:hidden;height:100vh}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
-  .serif{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:.01em}
-  .display{font-family:'Playfair Display',serif}
 
-  /* ============ NAV ============ */
+  /* =========================================================
+     LOADER OVERLAY
+     ========================================================= */
+  #loader{
+    position:fixed;inset:0;z-index:9999;
+    background:var(--lbg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    font-family:'Cormorant Garamond',Georgia,serif;color:var(--link);
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  #loader.done{opacity:0;visibility:hidden;pointer-events:none}
+
+  .l-halo{position:absolute;left:50%;top:46%;width:min(70vh,90vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+        background:radial-gradient(circle,var(--halo) 0%,transparent 65%);pointer-events:none}
+
+  .l-stage{
+    position:relative;height:min(74vh,640px);aspect-ratio:300 / 700;
+    animation:fill var(--time) cubic-bezier(.45,.05,.4,1) forwards;
+  }
+  .l-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+  .l-sketch{opacity:.22;filter:grayscale(1) invert(1)}
+  .l-color{clip-path:inset(0 0 calc(100% - var(--p) * 1%) 0);filter:var(--glow)}
+
+  .l-scan{position:absolute;left:-12%;right:-12%;height:2px;top:calc(var(--p) * 1%);
+        background:linear-gradient(90deg,transparent,var(--accent) 20%,#FFFFFF 50%,var(--accent) 80%,transparent);
+        box-shadow:0 0 14px 3px var(--accent);animation:scanOut .6s ease var(--time) forwards}
+  @keyframes scanOut{to{opacity:0}}
+
+  .l-skirt{transform-origin:150px 250px;animation:sway 5s ease-in-out calc(var(--time) + .2s) infinite}
+  .l-hair-back{transform-origin:150px 80px;animation:hair 5s ease-in-out calc(var(--time) + .2s) infinite}
+  @keyframes sway{0%,100%{transform:skewX(0deg)}50%{transform:skewX(-1.6deg)}}
+  @keyframes hair{0%,100%{transform:rotate(0deg)}50%{transform:rotate(.8deg)}}
+
+  .l-spark{position:absolute;color:var(--accent);font-size:16px;opacity:0;animation:twinkle 2.6s ease-in-out infinite;animation-delay:calc(var(--time) + var(--d,0s))}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
+
+  .l-meter{position:relative;text-align:center;
+    animation:count var(--time) cubic-bezier(.45,.05,.4,1) forwards, away .8s ease calc(var(--time) + .1s) forwards;
+    counter-reset:num var(--n)}
+  .l-pct{font-size:clamp(40px,7vh,60px);line-height:1;letter-spacing:2px;font-variant-numeric:tabular-nums}
+  .l-pct::before{content:counter(num)}
+  .l-pct small{font-size:.45em;margin-left:4px;color:var(--lmuted)}
+  .l-bar{width:min(240px,60vw);height:2px;margin:12px auto 0;background:var(--track);border-radius:2px;overflow:hidden}
+  .l-bar i{display:block;height:100%;width:calc(var(--p) * 1%);background:linear-gradient(90deg,var(--accent),var(--link))}
+  .l-word{margin-top:12px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.6em;text-indent:.6em;color:var(--lmuted);text-transform:uppercase}
+
+  @keyframes fill{from{--p:0}to{--p:100}}
+  @keyframes count{from{--p:0;--n:1}to{--p:100;--n:100}}
+
+  .l-welcome{position:absolute;bottom:7vh;left:0;right:0;text-align:center;opacity:0;transform:translateY(12px);
+           animation:hello 1.2s ease calc(var(--time) + .3s) forwards}
+  .l-welcome b{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(40px,7vh,58px);color:var(--link);line-height:1}
+  @keyframes hello{to{opacity:1;transform:none}}
+  @keyframes away{to{opacity:0;transform:translateY(-8px)}}
+
+  /* =========================================================
+     MAIN SITE — NAV
+     ========================================================= */
   nav.top{
     position:fixed;top:0;left:0;right:0;z-index:100;
     display:flex;justify-content:space-between;align-items:center;
@@ -257,7 +132,9 @@
   }
   .nav-links a:hover::after{width:100%}
 
-  /* ============ HERO / INTRO ============ */
+  /* =========================================================
+     HERO
+     ========================================================= */
   .hero{
     min-height:100vh;position:relative;
     padding:140px 40px 80px;
@@ -296,10 +173,7 @@
 
   @keyframes rise{to{opacity:1;transform:translateY(0)}}
 
-  /* overlapping photos */
-  .hero-photos{
-    position:relative;height:70vh;min-height:520px;
-  }
+  .hero-photos{position:relative;height:70vh;min-height:520px}
   .photo{
     position:absolute;background:var(--bg-2);
     border:1px solid var(--line);
@@ -319,83 +193,37 @@
     font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
     z-index:2;
   }
-  .photo-1{
-    width:58%;height:72%;top:0;left:0;
-    animation-delay:.4s;
-    background:
-      linear-gradient(160deg,#1a1a1a 0%,#0a0a0a 100%);
-  }
-  .photo-2{
-    width:52%;height:62%;bottom:0;right:0;
-    animation-delay:.7s;
-    background:
-      linear-gradient(200deg,#141414 0%,#050505 100%);
-  }
-  .photo-3{
-    width:28%;height:30%;top:20%;right:10%;
-    animation-delay:1s;
-    background:linear-gradient(135deg,#1c1c1c,#080808);
-    border-color:var(--gold);
-  }
+  .photo-1{width:58%;height:72%;top:0;left:0;animation-delay:.4s;background:linear-gradient(160deg,#1a1a1a 0%,#0a0a0a 100%)}
+  .photo-2{width:52%;height:62%;bottom:0;right:0;animation-delay:.7s;background:linear-gradient(200deg,#141414 0%,#050505 100%)}
+  .photo-3{width:28%;height:30%;top:20%;right:10%;animation-delay:1s;background:linear-gradient(135deg,#1c1c1c,#080808);border-color:var(--gold)}
   .photo .grain{
     position:absolute;inset:0;opacity:.35;pointer-events:none;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
     mix-blend-mode:overlay;
   }
 
-  /* ============ COLLECTION ============ */
+  /* =========================================================
+     SECTIONS
+     ========================================================= */
   .section{padding:140px 40px;position:relative}
   .section-head{
     display:flex;justify-content:space-between;align-items:flex-end;
     margin-bottom:80px;border-bottom:1px solid var(--line);padding-bottom:32px;
   }
-  .section-head .num{
-    font-family:'Playfair Display',serif;font-style:italic;
-    font-size:14px;color:var(--gold);letter-spacing:.3em;
-  }
-  .section-head h2{
-    font-family:'Playfair Display',serif;font-weight:400;
-    font-size:clamp(40px,5.5vw,80px);line-height:1;letter-spacing:-.01em;
-  }
+  .section-head .num{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--gold);letter-spacing:.3em}
+  .section-head h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(40px,5.5vw,80px);line-height:1;letter-spacing:-.01em}
   .section-head h2 em{font-style:italic;color:var(--gold-2)}
-  .section-head .meta{
-    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
-    text-align:right;
-  }
+  .section-head .meta{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:right}
 
-  .collection-grid{
-    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
-  }
-  .col-card{
-    position:relative;background:var(--bg-2);border:1px solid var(--line);
-    overflow:hidden;cursor:pointer;
-    transition:transform .6s cubic-bezier(.2,.8,.2,1), border-color .4s ease;
-  }
+  .collection-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .col-card{position:relative;background:var(--bg-2);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .6s cubic-bezier(.2,.8,.2,1), border-color .4s ease}
   .col-card:hover{border-color:var(--gold);transform:translateY(-6px)}
-  .col-card .inner{
-    aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
-    font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);
-    font-size:22px;position:relative;
-    background:linear-gradient(160deg,#151515,#070707);
-  }
-  .col-card .inner::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg, transparent 60%, rgba(0,0,0,.7) 100%);
-  }
-  .col-card .info{
-    position:absolute;bottom:0;left:0;right:0;padding:24px;z-index:2;
-    display:flex;justify-content:space-between;align-items:flex-end;
-  }
-  .col-card .info h3{
-    font-family:'Playfair Display',serif;font-weight:400;font-size:22px;
-    margin-bottom:6px;
-  }
-  .col-card .info .cat{
-    font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
-  }
-  .col-card .info .price{
-    font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink);
-  }
+  .col-card .inner{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:22px;position:relative;background:linear-gradient(160deg,#151515,#070707)}
+  .col-card .inner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 60%, rgba(0,0,0,.7) 100%)}
+  .col-card .info{position:absolute;bottom:0;left:0;right:0;padding:24px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+  .col-card .info h3{font-family:'Playfair Display',serif;font-weight:400;font-size:22px;margin-bottom:6px}
+  .col-card .info .cat{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .col-card .info .price{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink)}
   .c1{grid-column:span 5}
   .c2{grid-column:span 4;margin-top:80px}
   .c3{grid-column:span 3}
@@ -403,225 +231,92 @@
   .c5{grid-column:span 4;margin-top:-40px}
   .c6{grid-column:span 4}
 
-  /* ============ WHAT I DO ============ */
-  .whatido{
-    background:linear-gradient(180deg,#0a0a0a 0%,#080808 100%);
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  }
-  .whatido-grid{
-    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:flex-start;
-  }
-  .whatido-left h2{
-    font-family:'Playfair Display',serif;font-weight:400;
-    font-size:clamp(48px,6vw,96px);line-height:.95;margin-bottom:32px;
-  }
-  .whatido-left h2 em{font-style:italic;color:var(--gold-2)}
-  .whatido-left p{
-    font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.6;
-    color:var(--muted);margin-bottom:20px;max-width:480px;
-  }
-  .whatido-left .sig{
-    margin-top:40px;font-family:'Playfair Display',serif;font-style:italic;
-    font-size:22px;color:var(--gold);
-  }
+  /* =========================================================
+     WHAT I DO
+     ========================================================= */
+  .whatido{background:linear-gradient(180deg,#0a0a0a 0%,#080808 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .whatido-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:flex-start}
+  .whatido-left p{font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.6;color:var(--muted);margin-bottom:20px;max-width:480px}
+  .whatido-left .sig{margin-top:40px;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--gold)}
   .pill-group{display:flex;flex-direction:column;gap:14px}
-  .pill{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:22px 28px;border:1px solid var(--line);
-    background:rgba(255,255,255,0.01);
-    cursor:pointer;transition:all .4s ease;
-    position:relative;overflow:hidden;
-  }
-  .pill::before{
-    content:"";position:absolute;inset:0;background:var(--gold);
-    transform:translateX(-101%);transition:transform .5s cubic-bezier(.77,0,.18,1);
-    z-index:0;
-  }
+  .pill{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border:1px solid var(--line);background:rgba(255,255,255,0.01);cursor:pointer;transition:all .4s ease;position:relative;overflow:hidden}
+  .pill::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s cubic-bezier(.77,0,.18,1);z-index:0}
   .pill:hover::before{transform:translateX(0)}
   .pill > *{position:relative;z-index:1}
-  .pill .label{
-    font-family:'Playfair Display',serif;font-size:22px;
-    transition:color .4s ease;
-  }
-  .pill .num{
-    font-size:11px;letter-spacing:.3em;color:var(--muted);
-    transition:color .4s ease;
-  }
+  .pill .label{font-family:'Playfair Display',serif;font-size:22px;transition:color .4s ease}
+  .pill .num{font-size:11px;letter-spacing:.3em;color:var(--muted);transition:color .4s ease}
   .pill:hover .label{color:#000}
   .pill:hover .num{color:#000}
-  .pill .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--gold);
-    margin-right:18px;transition:transform .4s ease;
-  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:18px;transition:transform .4s ease}
   .pill:hover .dot{transform:scale(1.6);background:#000}
   .pill-left{display:flex;align-items:center}
 
-  /* ============ VISIONS ============ */
+  /* =========================================================
+     VISIONS
+     ========================================================= */
   .visions{padding:160px 40px;position:relative}
-  .visions .marquee{
-    overflow:hidden;white-space:nowrap;margin-bottom:100px;
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:30px 0;
-  }
-  .marquee-track{
-    display:inline-block;animation: scroll 30s linear infinite;
-    font-family:'Playfair Display',serif;font-style:italic;
-    font-size:clamp(40px,6vw,80px);
-  }
+  .visions .marquee{overflow:hidden;white-space:nowrap;margin-bottom:100px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
+  .marquee-track{display:inline-block;animation: scroll 30s linear infinite;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(40px,6vw,80px)}
   .marquee-track span{margin:0 40px;color:var(--ink)}
   .marquee-track span.gold{color:var(--gold-2)}
   .marquee-track .sep{color:var(--gold);margin:0 40px}
-  @keyframes scroll{
-    from{transform:translateX(0)}
-    to{transform:translateX(-50%)}
-  }
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  .vision-grid{
-    display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:120px;
-  }
-  .vision-card{
-    padding:48px;border:1px solid var(--line);
-    background:linear-gradient(160deg,rgba(201,169,106,.03),transparent);
-    position:relative;
-  }
-  .vision-card .v-num{
-    font-family:'Playfair Display',serif;font-style:italic;
-    font-size:14px;color:var(--gold);letter-spacing:.3em;margin-bottom:24px;
-  }
-  .vision-card h3{
-    font-family:'Playfair Display',serif;font-weight:400;
-    font-size:32px;line-height:1.2;margin-bottom:20px;
-  }
+  .vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:120px}
+  .vision-card{padding:48px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(201,169,106,.03),transparent);position:relative}
+  .vision-card .v-num{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--gold);letter-spacing:.3em;margin-bottom:24px}
+  .vision-card h3{font-family:'Playfair Display',serif;font-weight:400;font-size:32px;line-height:1.2;margin-bottom:20px}
   .vision-card h3 em{font-style:italic;color:var(--gold-2)}
-  .vision-card p{
-    font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.6;
-    color:var(--muted);
-  }
+  .vision-card p{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.6;color:var(--muted)}
 
-  /* size chart */
-  .size-chart-wrap{
-    padding:60px;border:1px solid var(--line);
-    background:linear-gradient(160deg,rgba(201,169,106,.04),transparent);
-  }
-  .size-chart-head{
-    display:flex;justify-content:space-between;align-items:flex-end;
-    margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line);
-  }
-  .size-chart-head h3{
-    font-family:'Playfair Display',serif;font-size:40px;font-weight:400;
-  }
+  .size-chart-wrap{padding:60px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(201,169,106,.04),transparent)}
+  .size-chart-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .size-chart-head h3{font-family:'Playfair Display',serif;font-size:40px;font-weight:400}
   .size-chart-head h3 em{font-style:italic;color:var(--gold-2)}
-  .size-chart-head .note{
-    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
-  }
-  table.size{
-    width:100%;border-collapse:collapse;
-    font-family:'Cormorant Garamond',serif;
-  }
-  table.size th, table.size td{
-    padding:18px 16px;text-align:left;
-    border-bottom:1px solid var(--line);
-    font-size:17px;
-  }
-  table.size th{
-    font-family:'Playfair Display',serif;font-weight:400;
-    font-size:12px;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--gold);
-  }
+  .size-chart-head .note{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  table.size{width:100%;border-collapse:collapse;font-family:'Cormorant Garamond',serif}
+  table.size th, table.size td{padding:18px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:17px}
+  table.size th{font-family:'Playfair Display',serif;font-weight:400;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
   table.size tr:hover td{color:var(--gold-2)}
-  .size-legend{
-    margin-top:32px;display:flex;gap:40px;flex-wrap:wrap;
-    font-size:12px;color:var(--muted);letter-spacing:.1em;
-  }
-  .size-legend span::before{
-    content:"•";color:var(--gold);margin-right:10px;
-  }
+  .size-legend{margin-top:32px;display:flex;gap:40px;flex-wrap:wrap;font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .size-legend span::before{content:"•";color:var(--gold);margin-right:10px}
 
-  /* ============ ABOUT ============ */
-  .about{
-    padding:160px 40px;
-    background:linear-gradient(180deg,#0a0a0a,#050505);
-    border-top:1px solid var(--line);
-  }
-  .about-grid{
-    display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:center;
-  }
-  .about-photo{
-    aspect-ratio:3/4;background:var(--bg-2);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);
-    font-size:24px;position:relative;overflow:hidden;
-    background:linear-gradient(160deg,#151515,#050505);
-  }
-  .about-photo::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 30% 20%, rgba(201,169,106,.1), transparent 60%);
-  }
-  .about-photo .frame{
-    position:absolute;inset:20px;border:1px solid var(--gold);opacity:.4;
-  }
-  .about-text .eyebrow{
-    font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);
-    margin-bottom:28px;
-  }
-  .about-text h2{
-    font-family:'Playfair Display',serif;font-weight:400;
-    font-size:clamp(44px,5.5vw,80px);line-height:1;margin-bottom:40px;
-  }
+  /* =========================================================
+     ABOUT
+     ========================================================= */
+  .about{padding:160px 40px;background:linear-gradient(180deg,#0a0a0a,#050505);border-top:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:center}
+  .about-photo{aspect-ratio:3/4;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:24px;position:relative;overflow:hidden;background:linear-gradient(160deg,#151515,#050505)}
+  .about-photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%, rgba(201,169,106,.1), transparent 60%)}
+  .about-photo .frame{position:absolute;inset:20px;border:1px solid var(--gold);opacity:.4}
+  .about-text .eyebrow{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+  .about-text h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(44px,5.5vw,80px);line-height:1;margin-bottom:40px}
   .about-text h2 em{font-style:italic;color:var(--gold-2)}
-  .about-text p{
-    font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.7;
-    color:var(--muted);margin-bottom:24px;
-  }
+  .about-text p{font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.7;color:var(--muted);margin-bottom:24px}
   .about-text p strong{color:var(--ink);font-weight:400}
-  .about-stats{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
-    margin-top:48px;padding-top:40px;border-top:1px solid var(--line);
-  }
-  .stat .n{
-    font-family:'Playfair Display',serif;font-size:48px;color:var(--gold-2);
-    line-height:1;margin-bottom:8px;
-  }
-  .stat .l{
-    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
-  }
+  .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+  .stat .n{font-family:'Playfair Display',serif;font-size:48px;color:var(--gold-2);line-height:1;margin-bottom:8px}
+  .stat .l{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 
-  /* ============ FOOTER ============ */
-  footer{
-    padding:80px 40px 40px;border-top:1px solid var(--line);
-    background:#050505;
-  }
-  .foot-grid{
-    display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;
-  }
-  .foot-brand h3{
-    font-family:'Playfair Display',serif;font-size:32px;margin-bottom:16px;
-  }
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  footer{padding:80px 40px 40px;border-top:1px solid var(--line);background:#050505}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+  .foot-brand h3{font-family:'Playfair Display',serif;font-size:32px;margin-bottom:16px}
   .foot-brand h3 span{color:var(--gold-2);font-style:italic}
-  .foot-brand p{
-    font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--muted);
-    max-width:320px;line-height:1.6;
-  }
-  .foot-col h4{
-    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
-    margin-bottom:20px;
-  }
-  .foot-col a{
-    display:block;padding:6px 0;font-family:'Cormorant Garamond',serif;
-    font-size:17px;color:var(--muted);transition:color .3s ease;
-  }
+  .foot-brand p{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--muted);max-width:320px;line-height:1.6}
+  .foot-col h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+  .foot-col a{display:block;padding:6px 0;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--muted);transition:color .3s ease}
   .foot-col a:hover{color:var(--gold-2)}
-  .foot-bottom{
-    display:flex;justify-content:space-between;align-items:center;
-    padding-top:30px;border-top:1px solid var(--line);
-    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
-  }
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
-  /* ============ REVEAL-ON-SCROLL ============ */
   .reveal-on-scroll{opacity:0;transform:translateY(40px);transition:all 1s cubic-bezier(.2,.8,.2,1)}
   .reveal-on-scroll.in{opacity:1;transform:translateY(0)}
 
-  /* ============ RESPONSIVE ============ */
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
   @media (max-width: 900px){
     nav.top{padding:18px 20px}
     .nav-links{display:none}
@@ -646,11 +341,105 @@
     .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
     .foot-bottom{flex-direction:column;gap:14px;text-align:center}
   }
+
+  @media (prefers-reduced-motion:reduce){
+    .l-stage,.l-meter{animation-duration:.01s}
+    .l-skirt,.l-hair-back,.l-spark{animation:none}
+  }
 </style>
 </head>
-<body>
+<body class="loading">
 
-<!-- ============ NAV ============ -->
+<!-- =========================================================
+     LOADER — girl in black dress, fills top to bottom
+     ========================================================= -->
+<div id="loader" class="loader-wrap">
+  <div class="l-halo"></div>
+
+  <div class="l-stage">
+    <svg class="l-sketch" viewBox="0 0 300 700" aria-hidden="true"><use href="#girl"/></svg>
+    <svg class="l-color"  viewBox="0 0 300 700" role="img" aria-label="Illustration of a girl in a long black dress"><use href="#girl"/></svg>
+    <div class="l-scan"></div>
+
+    <span class="l-spark" style="left:-8%;top:18%;--d:0s">✦</span>
+    <span class="l-spark" style="right:-10%;top:34%;--d:.8s">✧</span>
+    <span class="l-spark" style="left:-12%;top:62%;--d:1.5s">✧</span>
+    <span class="l-spark" style="right:-6%;top:78%;--d:.4s;font-size:12px">✦</span>
+
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1A1A1A"/>
+          <stop offset=".6" stop-color="#0E0E0E"/>
+          <stop offset="1" stop-color="#050505"/>
+        </linearGradient>
+        <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4A2C1D"/>
+          <stop offset="1" stop-color="#2A160D"/>
+        </linearGradient>
+
+        <g id="girl">
+          <path class="l-hair-back" fill="url(#hairG)" d="M150 50 C110 50 100 92 104 132 C108 182 96 240 102 300 C120 312 180 312 198 300 C204 240 192 182 196 132 C200 92 190 50 150 50 Z"/>
+          <path fill="#E9C4A6" d="M122 160 C109 168 105 200 103 240 C101 272 99 302 103 332 L112 332 C112 302 116 272 118 242 C120 212 124 192 129 177 Z"/>
+          <path fill="#E9C4A6" d="M178 160 C191 168 195 200 197 240 C199 272 201 302 197 332 L188 332 C188 302 184 272 182 242 C180 212 176 192 171 177 Z"/>
+          <ellipse cx="107.5" cy="338" rx="6" ry="9" fill="#E9C4A6"/>
+          <ellipse cx="192.5" cy="338" rx="6" ry="9" fill="#E9C4A6"/>
+          <path fill="#E9C4A6" d="M140 120 L140 148 C128 150 122 155 119 163 L181 163 C178 155 172 150 160 148 L160 120 Z"/>
+          <path fill="#E9C4A6" d="M118 162 C126 156 174 156 182 162 L178 184 L122 184 Z"/>
+          <path fill="url(#dress)" d="M141 142 L150 156 L159 142 L177 182 C171 204 166 226 168 252 L132 252 C134 226 129 204 123 182 Z"/>
+          <path fill="#0A0A0A" d="M131 246 L169 246 L170 256 L130 256 Z"/>
+          <path stroke="#C9A27E" stroke-width="1.2" d="M131 251 L169 251"/>
+          <g class="l-skirt">
+            <path fill="url(#dress)" d="M130 254 C124 334 106 452 86 560 C78 602 70 640 62 670 C108 684 192 684 238 670 C230 640 222 602 214 560 C194 452 176 334 170 254 Z"/>
+            <path fill="url(#sheen)" d="M140 260 C134 360 128 480 120 676 L150 680 C150 480 150 360 150 260 Z"/>
+            <g fill="none" stroke="#2C2C2C" stroke-width="1.3" stroke-linecap="round">
+              <path d="M142 262 C136 380 118 520 98 668"/>
+              <path d="M150 262 C150 400 146 540 140 678"/>
+              <path d="M158 262 C166 380 182 520 202 668"/>
+              <path d="M166 266 C182 380 204 520 224 664"/>
+              <path d="M134 266 C122 380 100 520 78 664"/>
+            </g>
+            <path fill="none" stroke="#2C2C2C" stroke-width="1.4" d="M62 670 C80 676 92 668 110 676 C128 682 140 674 158 680 C176 684 190 674 208 678 C222 680 230 674 238 670"/>
+          </g>
+          <ellipse cx="150" cy="96" rx="28" ry="34" fill="#EFCBAE"/>
+          <path fill="none" stroke="#5A3A2C" stroke-width="1.6" stroke-linecap="round" d="M136 96 C139 99 143 99 146 96 M154 96 C157 99 161 99 164 96"/>
+          <path fill="none" stroke="#5A3A2C" stroke-width="1" stroke-linecap="round" d="M135 92 L133 90 M165 92 L167 90"/>
+          <path fill="none" stroke="#C99A80" stroke-width="1.2" stroke-linecap="round" d="M150 101 C149 106 148 108 151 109"/>
+          <path fill="#B5656B" d="M143 116 C146 113 154 113 157 116 C154 120 146 120 143 116 Z"/>
+          <ellipse cx="136" cy="108" rx="6" ry="3.5" fill="#E9A99A" opacity=".45"/>
+          <ellipse cx="164" cy="108" rx="6" ry="3.5" fill="#E9A99A" opacity=".45"/>
+          <path fill="url(#hairG)" d="M121 104 C114 70 134 50 156 52 C180 54 190 76 184 106 C181 88 172 74 156 70 C146 82 132 90 121 104 Z"/>
+          <path fill="url(#hairG)" d="M121 100 C112 120 116 140 110 162 C118 150 124 132 124 112 Z"/>
+          <path fill="url(#hairG)" d="M182 100 C190 120 186 142 192 164 C182 150 178 130 178 110 Z"/>
+          <circle cx="122" cy="114" r="2.6" fill="#C9A27E"/>
+          <circle cx="178" cy="114" r="2.6" fill="#C9A27E"/>
+          <path stroke="#C9A27E" stroke-width="1" d="M122 117 L122 124 M178 117 L178 124"/>
+          <circle cx="122" cy="126" r="2" fill="#C9A27E"/>
+          <circle cx="178" cy="126" r="2" fill="#C9A27E"/>
+        </g>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="l-meter" aria-live="polite">
+    <div class="l-pct"><small>%</small></div>
+    <div class="l-bar"><i></i></div>
+    <p class="l-word">Loading</p>
+  </div>
+
+  <div class="l-welcome">
+    <b>Welcome</b>
+  </div>
+</div>
+
+<!-- =========================================================
+     MAIN SITE
+     ========================================================= -->
 <nav class="top">
   <div class="logo">MAISON <span>NOIR</span></div>
   <div class="nav-links">
@@ -661,7 +450,6 @@
   </div>
 </nav>
 
-<!-- ============ HERO / INTRO ============ -->
 <section class="hero">
   <div class="hero-text">
     <div class="eyebrow">— Autumn / Winter 2026 · Nº 01</div>
@@ -697,7 +485,6 @@
   </div>
 </section>
 
-<!-- ============ COLLECTION ============ -->
 <section class="section" id="collection">
   <div class="section-head reveal-on-scroll">
     <div>
@@ -711,67 +498,48 @@
     <div class="col-card c1 reveal-on-scroll">
       <div class="inner">Photo</div>
       <div class="info">
-        <div>
-          <div class="cat">Evening Gown</div>
-          <h3>La Nuit Éternelle</h3>
-        </div>
+        <div><div class="cat">Evening Gown</div><h3>La Nuit Éternelle</h3></div>
         <div class="price">€ 4.800</div>
       </div>
     </div>
     <div class="col-card c2 reveal-on-scroll">
       <div class="inner">Photo</div>
       <div class="info">
-        <div>
-          <div class="cat">Maxi Dress</div>
-          <h3>Velours Minuit</h3>
-        </div>
+        <div><div class="cat">Maxi Dress</div><h3>Velours Minuit</h3></div>
         <div class="price">€ 3.200</div>
       </div>
     </div>
     <div class="col-card c3 reveal-on-scroll">
       <div class="inner">Photo</div>
       <div class="info">
-        <div>
-          <div class="cat">Silk Slip</div>
-          <h3>Ombre</h3>
-        </div>
+        <div><div class="cat">Silk Slip</div><h3>Ombre</h3></div>
         <div class="price">€ 1.900</div>
       </div>
     </div>
     <div class="col-card c4 reveal-on-scroll">
       <div class="inner">Photo</div>
       <div class="info">
-        <div>
-          <div class="cat">Cocktail</div>
-          <h3>Petite Robe Noire</h3>
-        </div>
+        <div><div class="cat">Cocktail</div><h3>Petite Robe Noire</h3></div>
         <div class="price">€ 2.400</div>
       </div>
     </div>
     <div class="col-card c5 reveal-on-scroll">
       <div class="inner">Photo</div>
       <div class="info">
-        <div>
-          <div class="cat">Bridal</div>
-          <h3>Ivoire de Nuit</h3>
-        </div>
+        <div><div class="cat">Bridal</div><h3>Ivoire de Nuit</h3></div>
         <div class="price">€ 6.500</div>
       </div>
     </div>
     <div class="col-card c6 reveal-on-scroll">
       <div class="inner">Photo</div>
       <div class="info">
-        <div>
-          <div class="cat">Ready-to-wear</div>
-          <h3>Soie Sauvage</h3>
-        </div>
+        <div><div class="cat">Ready-to-wear</div><h3>Soie Sauvage</h3></div>
         <div class="price">€ 1.400</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WHAT I DO ============ -->
 <section class="section whatido" id="whatido">
   <div class="section-head reveal-on-scroll">
     <div>
@@ -789,31 +557,15 @@
     </div>
 
     <div class="pill-group reveal-on-scroll">
-      <div class="pill">
-        <div class="pill-left"><span class="dot"></span><span class="label">Strategy</span></div>
-        <span class="num">01</span>
-      </div>
-      <div class="pill">
-        <div class="pill-left"><span class="dot"></span><span class="label">Product</span></div>
-        <span class="num">02</span>
-      </div>
-      <div class="pill">
-        <div class="pill-left"><span class="dot"></span><span class="label">Brand &amp; Creative</span></div>
-        <span class="num">03</span>
-      </div>
-      <div class="pill">
-        <div class="pill-left"><span class="dot"></span><span class="label">Special Experience</span></div>
-        <span class="num">04</span>
-      </div>
-      <div class="pill">
-        <div class="pill-left"><span class="dot"></span><span class="label">System</span></div>
-        <span class="num">05</span>
-      </div>
+      <div class="pill"><div class="pill-left"><span class="dot"></span><span class="label">Strategy</span></div><span class="num">01</span></div>
+      <div class="pill"><div class="pill-left"><span class="dot"></span><span class="label">Product</span></div><span class="num">02</span></div>
+      <div class="pill"><div class="pill-left"><span class="dot"></span><span class="label">Brand &amp; Creative</span></div><span class="num">03</span></div>
+      <div class="pill"><div class="pill-left"><span class="dot"></span><span class="label">Special Experience</span></div><span class="num">04</span></div>
+      <div class="pill"><div class="pill-left"><span class="dot"></span><span class="label">System</span></div><span class="num">05</span></div>
     </div>
   </div>
 </section>
 
-<!-- ============ VISIONS ============ -->
 <section class="visions" id="visions">
   <div class="marquee">
     <div class="marquee-track">
@@ -863,7 +615,6 @@
     </div>
   </div>
 
-  <!-- SIZE CHART -->
   <div class="size-chart-wrap reveal-on-scroll">
     <div class="size-chart-head">
       <h3>Size <em>Chart</em></h3>
@@ -872,12 +623,7 @@
     <table class="size">
       <thead>
         <tr>
-          <th>Size</th>
-          <th>Bust</th>
-          <th>Waist</th>
-          <th>Hips</th>
-          <th>Length (Maxi)</th>
-          <th>EU</th>
+          <th>Size</th><th>Bust</th><th>Waist</th><th>Hips</th><th>Length (Maxi)</th><th>EU</th>
         </tr>
       </thead>
       <tbody>
@@ -897,7 +643,6 @@
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
 <section class="about" id="about">
   <div class="about-grid">
     <div class="about-photo reveal-on-scroll">
@@ -920,7 +665,6 @@
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="foot-grid">
     <div class="foot-brand">
@@ -955,7 +699,24 @@
 </footer>
 
 <script>
-  /* ============ SCROLL REVEAL ============ */
+  /* =========================================================
+     LOADER → MAIN SITE TRANSITION
+     ========================================================= */
+  const loader = document.getElementById('loader');
+  const loaderDuration = 5000; // matches --time
+  const fadeDelay = 1800;      // "Welcome" visible time before fade
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loader.classList.add('done');
+      document.body.classList.remove('loading');
+      setTimeout(() => loader.remove(), 1100);
+    }, loaderDuration + fadeDelay);
+  });
+
+  /* =========================================================
+     SCROLL REVEAL
+     ========================================================= */
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -966,7 +727,9 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal-on-scroll').forEach(el => io.observe(el));
 
-  /* ============ SUBTLE PARALLAX ON PHOTOS ============ */
+  /* =========================================================
+     PARALLAX ON HERO PHOTOS
+     ========================================================= */
   const photos = document.querySelectorAll('.photo');
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
@@ -976,14 +739,12 @@
     });
   }, { passive: true });
 
-  /* ============ PILL HOVER ============ */
+  /* =========================================================
+     PILL HOVER
+     ========================================================= */
   document.querySelectorAll('.pill').forEach(p => {
-    p.addEventListener('mouseenter', () => {
-      p.style.letterSpacing = '.04em';
-    });
-    p.addEventListener('mouseleave', () => {
-      p.style.letterSpacing = '';
-    });
+    p.addEventListener('mouseenter', () => { p.style.letterSpacing = '.04em'; });
+    p.addEventListener('mouseleave', () => { p.style.letterSpacing = ''; });
   });
 </script>
 </body>
